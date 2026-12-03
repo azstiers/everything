@@ -1,0 +1,36 @@
+{
+  "site": {
+    "name": "Everything Is Coming Back",
+    "url": "https://azstiers.github.io/everything"
+  },
+
+  "gallery": {
+    "title": "EVERYTHING",
+    "intro": [
+      "Artworks and performances in progress. Open-ended, experimental, imperfect and immediate.",
+      "Most of these are looking for collaborators."
+    ]
+  },
+
+  "works": [
+    {
+      "slug": "Ghosts",
+      "title": "Ghosts",
+      "meta": "In progress",
+      "summary": "Puts words in trees.",
+      "thumb": "image-thumb.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "4_Wind_Spinners.mp4",
+          "poster": "image-thumb.jpg",
+          "alt": "Wind spinners hanging in trees, turning in the wind."
+        }
+      ],
+      "description": [
+        "Work in progress. Puts words in trees.",
+        "Seeking collaborators."
+      ]
+    }
+  ]
+}

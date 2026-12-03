@@ -1,107 +1,53 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Collaborate — Everything Is Coming Back</title>
+  <meta name="description" content="Looking for artists, writers, activists, historians, scientists, musicians, dancers and engineers to collaborate on open-ended, experimental artworks and performances.">
+  <link rel="canonical" href="https://azstiers.github.io/everything/collaborate.html">
+  <meta name="theme-color" content="#000000">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Everything Is Coming Back">
+  <meta property="og:title" content="Collaborate — Everything Is Coming Back">
+  <meta property="og:description" content="Looking for artists, writers, activists, historians, scientists, musicians, dancers and engineers to collaborate on open-ended, experimental artworks and performances.">
+  <meta property="og:url" content="https://azstiers.github.io/everything/collaborate.html">
+  <meta property="og:image" content="https://azstiers.github.io/everything/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: #000;
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      overflow: auto;
-    }
-
-    body {
-      overflow-y: auto;
-    }
-
-    .home {
-      min-height: 100vh;
-      position: relative;
-      padding-bottom: clamp(6rem, 12vw, 9rem);
-      box-sizing: border-box;
-    }
-
-    .page {
-      max-width: 620px;
-      padding: 10vh 6vw clamp(6rem, 12vw, 8rem);
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-size: clamp(16px, 1.8vw, 22px);
-      line-height: 1.7;
-    }
-
-    @media (max-width: 720px) {
-      .home {
-        padding-bottom: max(24vw, 20rem);
-      }
-
-      .page {
-        max-width: none;
-        padding: 8vh 5vw 22rem;
-        font-size: clamp(30px, 7vw, 36px);
-        line-height: 1.9;
-      }
-
-      nav {
-        bottom: 4rem;
-      }
-
-      nav a {
-        font-size: clamp(22px, 6vw, 30px);
-      }
-    }
-
-    .page p {
-      margin: 0 0 2em;
-    }
-
-    .page a {
-      color: #b89fff;
-      text-decoration: underline;
-      text-underline-offset: .25em;
-    }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      z-index: 2;
-      padding: 0.8rem 3vw 1.2rem;
-      background: #000;
-      box-shadow: 0 0 0 100vmax #000;
-      clip-path: inset(0 -100vmax);
-    }
-  </style>
 </head>
 <body>
-  <main class="home">
-    <div class="page">
-      <p>Looking for artists, writers, activists, historians, scientists, musicians, dancers, engineers and others to collaborate on artworks and performances that are open-ended, experimental, imperfect and immediate.  </p>
+  <main class="page page--narrow">
+    <h1 class="visually-hidden-heading">Collaborate</h1>
 
-      <p>Currently recording conversations about how people experience thinking and looking for participants.</p>
+    <div class="prose">
+      <p>Looking for artists, writers, activists, historians, scientists, musicians, dancers, engineers and others to collaborate on artworks and performances that are open-ended, experimental, imperfect and immediate.</p>
+
+      <p>Currently recording conversations about how people experience thinking, and looking for participants.</p>
 
       <p>Looking for stories of places in Portland that have disappeared.</p>
 
-      <p>Feel free to reach out for technical help or to share your projects and events.</p>
+      <p>Feel free to reach out for technical help, or to share your projects and events.</p>
 
-      <p><a href="mailto:everythingiscomingback@gmail.com">email</a></p>
-
-      <p><a href="https://abigail-stiers.notion.site/abigail-stiers">journal</a></p>
+      <p class="links">
+        <a href="mailto:everythingiscomingback@gmail.com">Email</a>
+        <a href="https://abigail-stiers.notion.site/abigail-stiers">Journal</a>
+      </p>
     </div>
-
-    <nav>
-      <a href="index.html">HOME</a>
-      <a href="everything.html">EVERYTHING</a>
-    </nav>
   </main>
+
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">HOME</a>
+    <a href="everything/">EVERYTHING</a>
+    <span aria-current="page">COLLABORATE</span>
+  </nav>
 </body>
 </html>
