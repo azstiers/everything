@@ -1,6 +1,6 @@
 # Everything Is Coming Back
 
-The site at <https://azstiers.github.io/everything/>. Plain HTML and CSS, served
+The site at <https://www.everythingiscomingback.com/>. Plain HTML and CSS, served
 by GitHub Pages. No framework, no npm, nothing to install.
 
 ## Adding a new artwork
