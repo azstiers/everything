@@ -160,14 +160,22 @@ h1, h2, h3 {
 /* The staggered reveal. Words are visible by default, so anyone who has asked
    their system to reduce motion simply gets the finished title. */
 @media (prefers-reduced-motion: no-preference) {
-  /* A hard cut per word, not a fade — same timing the site has always had. */
-  .home h1 span { opacity: 0; animation: reveal .03s 1 both; }
+  /* A hard cut per word, not a fade — the timing the site has always had.
+     Longhands, not the `animation` shorthand: the shorthand would reset
+     animation-delay to 0s on every word and they'd all arrive together. The
+     per-word rules are scoped to `.home h1` so they outrank the rule above. */
+  .home h1 span {
+    opacity: 0;
+    animation-name: reveal;
+    animation-duration: .03s;
+    animation-fill-mode: both;
+  }
 
-  .w-every  { animation-delay: .83s; }
-  .w-thing  { animation-delay: 1.19s; }
-  .w-is     { animation-delay: 1.55s; }
-  .w-coming { animation-delay: 2.30s; }
-  .w-back   { animation-delay: 3.05s; }
+  .home h1 .w-every  { animation-delay: .83s; }
+  .home h1 .w-thing  { animation-delay: 1.19s; }
+  .home h1 .w-is     { animation-delay: 1.55s; }
+  .home h1 .w-coming { animation-delay: 2.30s; }
+  .home h1 .w-back   { animation-delay: 3.05s; }
 }
 
 @keyframes reveal {
