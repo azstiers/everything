@@ -262,6 +262,13 @@ h1, h2, h3 {
   overflow: hidden;
 }
 
+/* Announced, not yet documented. An outline, so the card reads as waiting
+   rather than as an image that failed to load. */
+.art-card__frame--empty {
+  border: 1px solid #2a2724;
+  border-radius: 4px;
+}
+
 /* `contain`, not `cover`: every card is the same shape, but no artwork gets
    cropped to get there. The letterboxing is black on black, so it reads as
    breathing room rather than as a border. */

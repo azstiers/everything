@@ -86,6 +86,19 @@ def paragraphs(lines, indent="      ") -> str:
     return "\n".join(f"{indent}<p>{e(line)}</p>" for line in (lines or []))
 
 
+def link_row(links, indent="      ") -> str:
+    """An optional row of links under a work's text, e.g. an email address.
+
+    works.json: "links": [{"text": "Email", "href": "mailto:..."}]
+    """
+    if not links:
+        return ""
+    items = "\n".join(
+        f'{indent}  <a href="{e(l["href"])}">{e(l["text"])}</a>' for l in links
+    )
+    return f'{indent}<p class="links">\n{items}\n{indent}</p>'
+
+
 def plain(lines) -> str:
     """The same copy as one unescaped string, for <meta> descriptions."""
     if isinstance(lines, str):
@@ -129,20 +142,25 @@ def render_card(work: dict, indent="      ") -> str:
     thumb = work.get("thumb")
     meta = work.get("meta")
 
+    # A work with no thumbnail yet — announced but not yet documented — gets an
+    # outlined empty frame rather than a black rectangle that reads as a
+    # broken image.
     if thumb:
         size = probe_size(WORKS_DIR / slug / thumb)
         dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        frame_class = "art-card__frame"
         frame = (f'{indent}      <img src="{e(slug)}/{e(thumb)}" alt="" '
                  f'loading="lazy" decoding="async"{dims}>')
     else:
-        frame = f"{indent}      <!-- no thumb set for {e(slug)} -->"
+        frame_class = "art-card__frame art-card__frame--empty"
+        frame = f"{indent}      <!-- no documentation yet -->"
 
     meta_html = f'\n{indent}      <span class="art-card__meta">{e(meta)}</span>' if meta else ""
 
     return (
         f"{indent}<li>\n"
         f'{indent}  <a class="art-card" href="{e(slug)}/">\n'
-        f'{indent}    <span class="art-card__frame">\n'
+        f'{indent}    <span class="{frame_class}">\n'
         f"{frame}\n"
         f"{indent}    </span>\n"
         f'{indent}    <span class="art-card__label">\n'
@@ -212,6 +230,14 @@ def main() -> int:
         description = work.get("description", [])
         meta = work.get("meta")
 
+        # A work announced before it is documented has no media at all; skip
+        # the wrapper entirely rather than leaving an empty box and its margin.
+        media_items = work.get("media", [])
+        media_html = ""
+        if media_items:
+            rendered = "\n".join(render_media(m, work_dir) for m in media_items)
+            media_html = f'    <div class="work__media">\n{rendered}\n    </div>\n'
+
         page = fill(work_tpl, {
             "head": build_head(
                 head_tpl,
@@ -226,8 +252,9 @@ def main() -> int:
             ),
             "work_title": e(work["title"]),
             "work_meta": f'      <p class="work__meta">{e(meta)}</p>' if meta else "",
-            "media": "\n".join(render_media(m, work_dir) for m in work.get("media", [])),
+            "media": media_html,
             "description": paragraphs(description),
+            "links": link_row(work.get("links")),
             "root": "../../",
         })
         if write_if_changed(work_dir / "index.html", page):
