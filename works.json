@@ -17,10 +17,18 @@
       "title": "Portland 2003",
       "meta": "Portland Media Center · Opens 8 December 2026",
       "summary": "An installation at the Portland Media Center, opening 8 December 2026.",
-      "media": [],
+      "thumb": "image-thumb.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "portland-2003.mp4",
+          "poster": "poster.jpg",
+          "autoplay": false,
+          "alt": "Archival Portland footage playing on a CRT television, broken up by scan lines: a figure walking past storefronts."
+        }
+      ],
       "description": [
-        "Portland 2003 opens at the Portland Media Center on Tuesday 8 December 2026.",
-        "Documentation will appear on this page once the work is installed."
+        "Portland 2003 opens at the Portland Media Center on Tuesday 8 December 2026."
       ]
     },
     {

@@ -118,9 +118,14 @@ def render_media(item: dict, work_dir: Path, indent="      ") -> str:
         poster = item.get("poster", "")
         poster_attr = f' poster="{e(poster)}"' if poster else ""
         mime = VIDEO_TYPES.get(Path(src).suffix.lower(), "video/mp4")
+        # Autoplay is muted-and-looping by definition — browsers block sound
+        # without a click. Set "autoplay": false on anything long, or with
+        # sound worth hearing, so phones don't download it unasked.
+        auto = ' autoplay muted loop' if item.get("autoplay", True) else ''
+        preload = "metadata" if item.get("autoplay", True) else "none"
         body = (
-            f'{indent}<video controls playsinline autoplay muted loop '
-            f'preload="metadata"{poster_attr} aria-label="{alt}">\n'
+            f'{indent}<video controls playsinline{auto} '
+            f'preload="{preload}"{poster_attr} aria-label="{alt}">\n'
             f'{indent}  <source src="{e(src)}" type="{mime}">\n'
             f'{indent}  <p>Your browser cannot play this video. '
             f'<a href="{e(src)}">Download it instead.</a></p>\n'
