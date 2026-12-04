@@ -24,6 +24,11 @@
           "src": "portland-2003.mp4",
           "poster": "poster.jpg",
           "alt": "Archival Portland footage playing on a CRT television, broken up by scan lines: a figure walking past storefronts."
+        },
+        {
+          "type": "image",
+          "src": "window.jpg",
+          "alt": "The installation seen from the sidewalk: a storefront window stacked with a dozen CRT televisions of different sizes and makes, some on wooden cabinets, with crumpled foil beside them. The brick street and the buildings opposite are reflected in the glass."
         }
       ],
       "description": [
