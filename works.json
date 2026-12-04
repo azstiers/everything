@@ -23,7 +23,6 @@
           "type": "video",
           "src": "portland-2003.mp4",
           "poster": "poster.jpg",
-          "autoplay": false,
           "alt": "Archival Portland footage playing on a CRT television, broken up by scan lines: a figure walking past storefronts."
         }
       ],
